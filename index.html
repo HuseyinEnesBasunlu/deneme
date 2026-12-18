@@ -3,28 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adın Soyadın</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <title>Hüseyin Enes Başünlü</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="kart">
-    <!-- GÖREV (CP2): Bu bölümü kendi bilgilerinle doldur -->
-    <h1>Adın Soyadın</h1>
-    <p class="alt-baslik">Bölüm · Sınıf · Üniversite</p>
+  <button class="tema-penceresi" type="button" aria-label="Gündüz moduna geç" aria-pressed="false">
+    <span class="pencere">
+      <span class="gokyuzu" aria-hidden="true">
+        <span class="gunes"></span>
+        <span class="ay"></span>
+      </span>
+      <span class="cerceve cerceve-yatay" aria-hidden="true"></span>
+      <span class="cerceve cerceve-dikey" aria-hidden="true"></span>
+    </span>
+    <span class="perde perde-sol" aria-hidden="true"></span>
+    <span class="perde perde-sag" aria-hidden="true"></span>
+  </button>
 
-    <!-- GÖREV (CP2): 2-3 cümlelik "hakkımda" yazısı -->
+  <main class="kart">
+    <h1>Hüseyin Enes Başünlü</h1>
+    <p class="alt-baslik">Bilgisayar Mühendisliği · 1. Sınıf · Üniversite</p>
+
     <section>
       <h2>Hakkımda</h2>
-      <p>Buraya kendini anlat.</p>
+      <p>Yazılım dünyasına adım atmaya hevesli bir öğrenci.</p>
     </section>
 
-    <!-- GÖREV (CP2): Linklerini ekle (GitHub, LinkedIn, e-posta...) -->
     <section>
       <h2>Linkler</h2>
       <ul class="linkler">
-        <li><a href="https://github.com/">GitHub</a></li>
+        <li><a href="https://github.com/HuseyinEnesBasunlu" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/hüseyin-enes-başünlü-7b11a8238" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:huseyinenesbasunlu70@gmail.com">E-posta</a></li>
       </ul>
     </section>
+
+    <section>
+      <h2>Projeler</h2>
+      <div id="projeler" class="projeler" aria-live="polite">
+        <p>Projeler yükleniyor...</p>
+      </div>
+    </section>
   </main>
+
+  <script>
+    const temaPenceresi = document.querySelector(".tema-penceresi");
+    const kaydedilenTema = localStorage.getItem("tema");
+    const gunduzModu = kaydedilenTema === "gunduz";
+
+    function temayiGuncelle(gunduz) {
+      document.body.classList.toggle("gunduz", gunduz);
+      temaPenceresi.setAttribute("aria-pressed", String(gunduz));
+      temaPenceresi.setAttribute(
+        "aria-label",
+        gunduz ? "Gece moduna geç" : "Gündüz moduna geç"
+      );
+    }
+
+    temayiGuncelle(gunduzModu);
+
+    temaPenceresi.addEventListener("click", () => {
+      const yeniGunduzModu = !document.body.classList.contains("gunduz");
+      temayiGuncelle(yeniGunduzModu);
+      localStorage.setItem("tema", yeniGunduzModu ? "gunduz" : "gece");
+    });
+
+    async function projeleriYukle() {
+      const projeKutusu = document.querySelector("#projeler");
+
+      try {
+        const yanit = await fetch("projeler.json");
+        if (!yanit.ok) {
+          throw new Error(`Projeler yüklenemedi: ${yanit.status}`);
+        }
+
+        const projeler = await yanit.json();
+        if (!Array.isArray(projeler) || projeler.length === 0) {
+          projeKutusu.innerHTML = "<p>Henüz proje eklenmedi.</p>";
+          return;
+        }
+
+        projeKutusu.replaceChildren();
+        projeler.forEach((proje) => {
+          const kart = document.createElement("article");
+          kart.className = "proje";
+
+          const baslik = document.createElement("h3");
+          baslik.textContent = proje.ad;
+
+          const aciklama = document.createElement("p");
+          aciklama.textContent = proje.aciklama;
+
+          kart.append(baslik, aciklama);
+
+          if (proje.link) {
+            const baglanti = document.createElement("a");
+            baglanti.href = proje.link;
+            baglanti.textContent = "Projeyi görüntüle";
+            baglanti.target = "_blank";
+            baglanti.rel = "noopener noreferrer";
+            kart.append(baglanti);
+          }
+
+          projeKutusu.append(kart);
+        });
+      } catch (hata) {
+        console.error(hata);
+        projeKutusu.innerHTML = "<p>Projeler şu anda yüklenemedi.</p>";
+      }
+    }
+
+    projeleriYukle();
+  </script>
 </body>
 </html>

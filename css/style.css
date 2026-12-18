@@ -12,6 +12,7 @@ body {
   display: grid;
   place-items: center;
   padding: 2rem;
+  transition: background-color 0.6s ease, color 0.6s ease;
 }
 
 .kart {
@@ -21,6 +22,175 @@ body {
   max-width: 480px;
   width: 100%;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.tema-penceresi {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 86px;
+  height: 70px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 10;
+  overflow: visible;
+}
+
+.pencere {
+  position: absolute;
+  inset: 4px 9px 8px;
+  border: 4px solid #94a3b8;
+  border-radius: 8px 8px 3px 3px;
+  background: #020617;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transition: border-color 0.6s ease, background-color 0.6s ease;
+}
+
+.gokyuzu {
+  position: absolute;
+  inset: 0;
+  background: #020617;
+  transition: background-color 0.6s ease;
+}
+
+.gunes,
+.ay {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+}
+
+.gunes {
+  background: #fde68a;
+  box-shadow: 0 0 14px rgba(253, 230, 138, 0.7);
+  transform: translate(-50%, 55%);
+  opacity: 0;
+}
+
+.ay {
+  background: #cbd5e1;
+  box-shadow: inset -5px 0 0 #94a3b8;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+
+.cerceve {
+  position: absolute;
+  background: #94a3b8;
+  transition: background-color 0.6s ease;
+  z-index: 2;
+}
+
+.cerceve-yatay {
+  width: 100%;
+  height: 3px;
+  left: 0;
+  top: 50%;
+}
+
+.cerceve-dikey {
+  width: 3px;
+  height: 100%;
+  left: 50%;
+  top: 0;
+}
+
+.perde {
+  position: absolute;
+  bottom: 0;
+  width: 43%;
+  height: 58px;
+  background: #475569;
+  border: 2px solid #64748b;
+  z-index: 3;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.6s ease, border-color 0.6s ease;
+}
+
+.perde-sol {
+  left: 0;
+  border-radius: 6px 2px 6px 4px;
+  clip-path: polygon(0 0, 100% 12%, 82% 100%, 0 100%);
+  transform: translateX(0);
+}
+
+.perde-sag {
+  right: 0;
+  border-radius: 2px 6px 4px 6px;
+  clip-path: polygon(0 12%, 100% 0, 100% 100%, 18% 100%);
+  transform: translateX(0);
+}
+
+.tema-penceresi:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 5px;
+  border-radius: 10px;
+}
+
+body.gunduz {
+  background: #dbeafe;
+  color: #1e293b;
+}
+
+body.gunduz .kart {
+  background: #ffffff;
+  box-shadow: 0 20px 40px rgba(51, 65, 85, 0.18);
+}
+
+body.gunduz h2 {
+  color: #0369a1;
+}
+
+body.gunduz .alt-baslik {
+  color: #64748b;
+}
+
+body.gunduz .linkler a {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+body.gunduz .linkler a:hover {
+  background: #0369a1;
+  color: #ffffff;
+}
+
+body.gunduz .pencere {
+  border-color: #64748b;
+  background: #38bdf8;
+}
+
+body.gunduz .gokyuzu {
+  background: #38bdf8;
+}
+
+body.gunduz .gunes {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+
+body.gunduz .ay {
+  transform: translate(-50%, -135%);
+  opacity: 0;
+}
+
+body.gunduz .perde-sol {
+  transform: translateX(-88%);
+}
+
+body.gunduz .perde-sag {
+  transform: translateX(88%);
+}
+
+body.gunduz .perde {
+  background: #94a3b8;
+  border-color: #64748b;
 }
 
 h1 {
@@ -63,4 +233,49 @@ p {
 .linkler a:hover {
   background: #38bdf8;
   color: #0f172a;
+}
+
+.projeler {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.proje {
+  padding: 1rem;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  background: rgba(51, 65, 85, 0.45);
+}
+
+.proje h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.05rem;
+}
+
+.proje p {
+  margin-bottom: 0.75rem;
+  color: #94a3b8;
+}
+
+.proje a {
+  color: #38bdf8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.proje a:hover {
+  text-decoration: underline;
+}
+
+body.gunduz .proje {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+body.gunduz .proje p {
+  color: #64748b;
+}
+
+body.gunduz .proje a {
+  color: #0369a1;
 }
